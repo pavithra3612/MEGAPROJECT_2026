@@ -1,7 +1,7 @@
 import streamlit as st
 
-from analysis import charts
-from analysis.st_helpers import finding_legend, show_chart
+from Team_023.analysis import charts
+from Team_023.analysis.st_helpers import finding_legend, show_chart
 
 # 1. Configure page title and wide layout support
 st.set_page_config(page_title="Wells and Aquifers", layout="wide")
