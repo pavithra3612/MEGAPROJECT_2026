@@ -247,14 +247,14 @@ st.link_button("Open Interactive FCC Broadband Map in New Tab", FCC_MAP_URL)
 map_tab1, map_tab2 = st.tabs(["Embedded FCC Map", "FCC Map Snapshot (PDF)"])
 
 with map_tab1:
-    components.iframe(FCC_MAP_URL, height=520, scrolling=True)
+    st.info("Open the interactive FCC map using the button above. The static map is available in the adjacent tab.")
     st.caption(
         "If the embedded FCC frame appears blank due to browser or site frame restrictions, "
         "use the button above to open the map directly or view the PDF map snapshot tab."
     )
 
 with map_tab2:
-    fcc_img_path = Path("fcc_map_page2_X14.png")
+    fcc_img_path = Path(__file__).resolve().parent / "fcc_map_page2_X14.png"
     if fcc_img_path.exists():
         st.image(
             str(fcc_img_path),
@@ -303,7 +303,7 @@ st.divider()
 # -----------------------------------------------------------------------------
 st.header("4. Interconnected Telecommunications Factors (Flowchart)")
 
-img_path = Path("flowchart_page1_X6.png")
+img_path = Path(__file__).resolve().parent / "flowchart_page1_X6.png"
 col_img, col_exp = st.columns([1.4, 1])
 
 with col_img:
