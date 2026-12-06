@@ -1,4 +1,7 @@
 import streamlit as st
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 st.title("Team 6's Research and Solution")
 
@@ -22,7 +25,7 @@ with tab1:
     """)
 
     st.header("Gantt Chart")
-    st.image("Ruben Analysis/Screenshot 2026-11-17 155629.png")
+    st.image(str(BASE_DIR / "Ruben Analysis/Screenshot 2026-11-17 155629.png"))
     st.header("Multi-Disciplinary Methodology")
     st.write("Our research followed a multi-method approach where we looked at the physical, economic, and chemical factors of water availability in Cuba as a whole. Through multi-disciplinary approaches, all members contributed a different view to gather context. The process for our project is as follows:")
     st.markdown("""
@@ -37,11 +40,11 @@ with tab1:
 with tab2: 
     st.write("This Analysis covers how much water and the flow rate can be provided to Cuba, New Mexico over the last several years. This is important and relative to Cuba for looking at their water supply holistically. This gauges how much water they can fully receive and how it relates to the brackish water problem. ")
     st.subheader("Water Discharge vs. Time")
-    st.image("Celeste's data/discharge_vs_time.png")
+    st.image(str(BASE_DIR / "Celeste's data/discharge_vs_time.png"))
     st.write("How much water leaves the aquifer from Cuba New Mexico over the years")
 
     st.subheader("Velocity vs. Discharge")
-    st.image("Celeste's data/velocity_vs_discharge.png")
+    st.image(str(BASE_DIR / "Celeste's data/velocity_vs_discharge.png"))
     st.write("The rate of which water leaves the aquifer.")
 
     st.subheader("Graph Analysis:")
@@ -50,7 +53,7 @@ with tab2:
 with tab3: 
     st.write("This analysis looks at groundwater quality and contamination risks in New Mexico. I used groundwater data from Alamogordo to compare uranium and arsenic concentrations across four well groups. I also used aquifer sensitivity data from the New Mexico Environment Department to look at how vulnerable different areas are to groundwater contamination.")
     st.subheader("Aquifer Sensitivity Graph")
-    st.image("Danielle_Analysis/Aquifer_Sensitivity_Graph.png")
+    st.image(str(BASE_DIR / "Danielle_Analysis/Aquifer_Sensitivity_Graph.png"))
     st.write("This analysis uses data from the New Mexico Environment Department to compare areas based on their sensitivity to groundwater contamination.")
     st.write("Out of 613 mapped areas:")
     st.markdown("""
@@ -63,12 +66,12 @@ with tab3:
     
     
     st.subheader("Arsenic Groundwater")
-    st.image("Danielle_Analysis/Arsenic_Groundwater_Graph12.png")
+    st.image(str(BASE_DIR / "Danielle_Analysis/Arsenic_Groundwater_Graph12.png"))
     st.write("The arsenic analysis compares groundwater concentrations with the EPA drinking water limit of 0.010 mg/L.")
     st.write("The graph shows how arsenic concentrations vary between groundwater well groups and why testing for different contaminants is important when evaluating groundwater quality.")
 
     st.subheader("Uranium Groundwater")
-    st.image("Danielle_Analysis/Uranium_Groundwater_Graph1111.png")
+    st.image(str(BASE_DIR / "Danielle_Analysis/Uranium_Groundwater_Graph1111.png"))
     st.write("The uranium analysis compares groundwater concentrations with the EPA drinking water limit of 0.030 mg/L.")
     st.write("All four well groups had uranium concentrations below the EPA limit, although the concentrations varied between groups.")
     
@@ -77,16 +80,16 @@ with tab4:
     st.write("The analysis graphs groundwater TDS concentrations to show how salinity varies across samples.")
     st.write("Higher TDS concentrations indicate more dissolved substances in the water, which may affect how much treatment is needed before the water can be used.")
     st.header("TDS Groundwater Graph") 
-    st.image("Malaika_Analysis/TDS_Groundwater_Graph.png")
+    st.image(str(BASE_DIR / "Malaika_Analysis/TDS_Groundwater_Graph.png"))
     st.write("The analysis graphs groundwater TDS concentrations in four wells in Alamogordo to show how salinity varies across samples.")
 
     st.header(" Cuba's TDS Groundwater Graph")
-    st.image("Malaika_Analysis/Cuba_TDS_Groundwater_Graph.png")
+    st.image(str(BASE_DIR / "Malaika_Analysis/Cuba_TDS_Groundwater_Graph.png"))
     st.write("A second analysis was done using historical groundwater data from the USGS within 30 miles of Cuba, New Mexico. The data was filtered to remove oil and gas produced-water records, leaving 10 groundwater samples.")
     
 with tab5:
     st.header("Water Level Depth vs. Time") 
-    st.image("Ruben Analysis/current_predev.scatter.png")
+    st.image(str(BASE_DIR / "Ruben Analysis/current_predev.scatter.png"))
     st.write(" Each dot in this scatter plot represents a well in the Albuquerque metro area (Rio Grande Aquifer Region). In each year, each predevelopment blue dot corresponds with an orange post-development dot, comparing water level well depth between predevelopment and post-development per year.")
 
 with tab6: 
@@ -95,14 +98,14 @@ with tab6:
     st.write("This proposed facility is projected to generate 518,00 gallons ot potable water per day, while harvesting important minerals from brackish water.")
 
     st.subheader("Economic Feasibility Graph")
-    st.image("Alara_Analysis/Economic_Feasibility_Graph.png")
+    st.image(str(BASE_DIR / "Alara_Analysis/Economic_Feasibility_Graph.png"))
 
     st.write("This python graph analysis is displays the $11.7 million offered in government funding, $10 million estimated construction cost, and $13 million dollars of projected revenue.")
     st.write("This only shows the potential this facility has, and how it will benefit Cuba long term, considering they do not have the means to do it without government funding. Being able to simultaneously sell the high-grade fertilizer and provide residents with clean drinking water.")
 
     st.subheader("Economic and Environmental Benefits")
 
-    st.image("Alara_Analysis/Economic_Environmental.png")
+    st.image(str(BASE_DIR / "Alara_Analysis/Economic_Environmental.png"))
 
     st.write("The proposed desalination facility could provide both economic and environmental benefits to Cuba, New Mexico. Economically, the facility could create local jobs and generate revenue through fertilizer and surplus water sales.")
     
