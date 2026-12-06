@@ -3,16 +3,6 @@ import streamlit as st
 import runpy
 from pathlib import Path
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
-
-st.set_page_config(
-    page_title="Agriculture & Food Insecurity",
-    page_icon="🌱",
-    layout="wide"
-)
-
 REPO_ROOT = Path(__file__).resolve().parent
 
 # --------------------------------------------------
