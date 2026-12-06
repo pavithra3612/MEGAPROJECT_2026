@@ -1,12 +1,11 @@
 import streamlit as st
 
-from analysis import charts
-from analysis.st_helpers import finding_legend, show_chart
+from Team_023.analysis import charts
+from Team_023.analysis.st_helpers import finding_legend, show_chart
 
-# 1. Use wide layout to maximize screen width on mobile devices
-st.set_page_config(page_title="Sandoval County Map", layout="wide")
+# 1. Enable wide layout and mobile viewport configuration
+st.set_page_config(page_title="Groundwater Levels", layout="wide")
 
-# 2. Reduce excessive default padding and scale title font on mobile screens
 st.markdown(
     """
     <style>
@@ -20,34 +19,34 @@ st.markdown(
             h1 {
                 font-size: 1.75rem !important;
             }
-            /* Prevent legend items from squishing horizontally */
-            [data-testid="stHorizontalBlock"] {
-                flex-wrap: wrap;
-                gap: 0.5rem;
-            }
         }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-st.title("County map")
+st.title("Groundwater levels")
+st.write(
+    "Water-level trends over time for wells with repeated measurements, "
+    "showing where levels are declining, stable, or recovering."
+)
+st.caption(
+    "Research question 1. None of these wells are near Cuba; each chart's scope line says how far away "
+    "its wells are. The Cuba case study page shows what data exist there."
+)
 
-# 3. Update interaction hints for touchscreens
-st.caption("Pinch to zoom; tap a dot for its records.")
-
-# 4. Put the legend and lengthy context in an expander so the map stays above the fold
-with st.expander("Map legend & dataset details", expanded=False):
+# 2. Put the legend inside an expander to keep the primary charts closer to the top on mobile
+with st.expander("Map legend & scope details", expanded=False):
     finding_legend()
-    st.write(
-        "An interactive map of Sandoval County showing every site in the project's datasets: "
-        "wells with water-level records, aquifer-test wells and drilling logs, and surface-water "
-        "stations, including the Rio Puerco stream gage at Cuba."
-    )
-    st.caption(
-        "Research questions 1 and 5. The Cuba case study page shows the aquifer-test wells near "
-        "Cuba by formation."
-    )
 
-# 5. Ensure your show_chart helper passes use_container_width=True to st.plotly_chart / st.altair_chart
-show_chart(charts.county_coverage_map)
+# 3. Organize the three detailed charts into tabs to prevent endless vertical scrolling on phones
+chart_tab1, chart_tab2, chart_tab3 = st.tabs([
+    "Hydrographs", "Trends", "Placitas Remeasured"
+])
+
+with chart_tab1:
+    show_chart(charts.groundwater_hydrographs)
+with chart_tab2:
+    show_chart(charts.groundwater_trends)
+with chart_tab3:
+    show_chart(charts.placitas_remeasured)
