@@ -143,7 +143,7 @@ except Exception as e:
 @st.cache_data(ttl=300)
 def load_local_data():
 
-    local_data = pd.read_csv("data/Cuba_data.csv")
+    local_data = pd.read_csv("Team_002/Team_002/data/Cuba_data.csv")
 
     # Clean column names
     local_data.columns = (
@@ -628,7 +628,7 @@ if page == "Project Introduction":
 
     @st.cache_data(ttl=300)
     def load_source_links():
-        return pd.read_csv("data/cuba_nm_links.csv")
+        return pd.read_csv("Team_002/Team_002/data/cuba_nm_links.csv")
 
     links_df = load_source_links()
 
