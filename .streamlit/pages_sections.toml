@@ -88,6 +88,10 @@ icon = "🏥"
 is_section = true
 
 [[pages]]
+path = "Team_008/Eng220_project_senioritis-main/app.py"
+name = "Team 08 - Food and Agriculture"
+
+[[pages]]
 path = "Team_009/ENG220_Team9-main/Team9_CubaHealth/app.py"
 name = "Team 09 - Health"
 
