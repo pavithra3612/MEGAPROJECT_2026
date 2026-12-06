@@ -41,14 +41,14 @@ if not members:
     )
     st.stop()
 
-member = st.sidebar.selectbox(
+member = st.selectbox(
     "Choose a team member",
     list(members),
 )
 
 images = members[member]
 
-image = st.sidebar.selectbox(
+image = st.selectbox(
     "Choose a graph",
     images,
     format_func=lambda path: path.relative_to(
