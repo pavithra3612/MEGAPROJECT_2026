@@ -13,7 +13,7 @@ st.set_page_config(
     layout="wide"
 )
 
-CSV_FILE = "data/cuba_safety_project_data.csv"
+CSV_FILE = "Team_002/Team_002/data/cuba_safety_project_data.csv"
 
 # ==================================================
 # CUSTOM DESIGN
