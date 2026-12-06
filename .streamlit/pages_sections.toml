@@ -1,0 +1,155 @@
+[[pages]]
+path = "home.py"
+name = "Home"
+icon = "🏠"
+
+[[pages]]
+name = "Governance and Public Safety"
+icon = "🏛️"
+is_section = true
+
+[[pages]]
+path = "Team_001/Group1-Corruption-main/app.py"
+name = "Team 01 - Corruption Analysis"
+
+[[pages]]
+path = "Team_002/Team_002/app.py"
+name = "Team 02 - Public Safety"
+
+[[pages]]
+path = "Team_011/ENG220-Group11-main/app.py"
+name = "Team 11 - Governance Analysis"
+
+[[pages]]
+name = "Energy and Electricity"
+icon = "⚡"
+is_section = true
+
+[[pages]]
+path = "Team_003/Team-3-Final-Project-ECE-220-main/app.py"
+name = "Team 03 - Energy Dashboard"
+
+[[pages]]
+path = "Team_004/Team4_ENG220_Project-main/app.py"
+name = "Team 04 - Power and Microgrid"
+
+[[pages]]
+path = "Team_007/ENG-220-Energy-Project-main/streamlit_app.py"
+name = "Team 07 - Energy Reliability"
+
+[[pages]]
+path = "Team_016/ENG220-G16-main/streamlit1.py"
+name = "Team 16 - Electricity and Solar"
+
+[[pages]]
+name = "Water Resources"
+icon = "💧"
+is_section = true
+
+[[pages]]
+path = "Team_006/Cuba_Brackish_Water_Project-main/streamlit_app.py"
+name = "Team 06 - Brackish Water"
+
+[[pages]]
+path = "Team_015/cuba-water-dashboard-main/app.py"
+name = "Team 15 - Drinking Water"
+
+[[pages]]
+path = "Team_023/app_pages/home.py"
+name = "Team 23 - Aquifer Overview"
+
+[[pages]]
+path = "Team_023/app_pages/groundwater.py"
+name = "Team 23 - Groundwater"
+
+[[pages]]
+path = "Team_023/app_pages/cuba.py"
+name = "Team 23 - Cuba Water Analysis"
+
+[[pages]]
+path = "Team_023/app_pages/county_map.py"
+name = "Team 23 - County Map"
+
+[[pages]]
+path = "Team_023/app_pages/wells.py"
+name = "Team 23 - Wells"
+
+[[pages]]
+path = "Team_023/app_pages/Waterestimator.py"
+name = "Team 23 - Water Estimator"
+
+[[pages]]
+path = "Team_023/app_pages/data_sources.py"
+name = "Team 23 - Data Sources"
+
+[[pages]]
+name = "Health, Housing and Food"
+icon = "🏥"
+is_section = true
+
+[[pages]]
+path = "Team_009/ENG220_Team9-main/Team9_CubaHealth/app.py"
+name = "Team 09 - Health"
+
+[[pages]]
+path = "Team_010/Eng220_Project-main/streamlit_app.py"
+name = "Team 10 - Housing"
+
+[[pages]]
+name = "Telecommunications"
+icon = "📡"
+is_section = true
+
+[[pages]]
+path = "Team_013/Team_0013/dashboardAppStreamlit.py"
+name = "Team 13 - Telecommunications"
+
+[[pages]]
+path = "Team_019/Streamlit App.py"
+name = "Team 19 - Broadband Coverage"
+
+[[pages]]
+path = "Team_019/Streamlit-Update.py"
+name = "Team 19 - Broadband Analysis"
+
+[[pages]]
+name = "Education"
+icon = "🎓"
+is_section = true
+
+[[pages]]
+path = "Team_014/Final_Project_Group_14-main/streamlit_code.py"
+name = "Team 14 - Educational Attainment"
+
+[[pages]]
+path = "Team_022/ENG220-TEAM22-EDU-main/EdTeamDash.py"
+name = "Team 22 - Education Dashboard"
+
+[[pages]]
+name = "Transportation and Infrastructure"
+icon = "🚗"
+is_section = true
+
+[[pages]]
+path = "Team_012/team12/cuba_app.py"
+name = "Team 12 - Cuba Corridor"
+
+[[pages]]
+path = "Team_012/team12/streamline_app.py"
+name = "Team 12 - Infrastructure Analysis"
+
+[[pages]]
+path = "Team_017/Group-17-ENG220-main/Holden/app.py"
+name = "Team 17 - Holden"
+
+[[pages]]
+path = "Team_017/Group-17-ENG220-main/Javas/app.py"
+name = "Team 17 - Javas"
+
+[[pages]]
+path = "Team_017/Group-17-ENG220-main/Julian/commute.py"
+name = "Team 17 - Commute Analysis"
+
+[[pages]]
+path = "Team_017/Group-17-ENG220-main/Mariano/streamlit_app.py"
+name = "Team 17 - Mariano"
