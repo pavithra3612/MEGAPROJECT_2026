@@ -100,6 +100,10 @@ path = "Team_010/Eng220_Project-main/streamlit_app.py"
 name = "Team 10 - Housing"
 
 [[pages]]
+path = "Team_021/ENG220-Agriculture-main/app.py"
+name = "Team 21 - Agriculture and Food Insecurity"
+
+[[pages]]
 name = "Telecommunications"
 icon = "📡"
 is_section = true
