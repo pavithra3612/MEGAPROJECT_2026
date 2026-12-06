@@ -13,9 +13,26 @@ Then Streamlit opens it in the browser at http://localhost:8501
 """
 
 import streamlit as st
+import sys
+from pathlib import Path
 
-from visualizations import (charts_acs, charts_burden, charts_heating, charts_rates, charts_reliability,
-                            charts_solar_ev_grid, charts_summary, data_loader)
+# Add Team 003 project directory to Python's search path
+TEAM_DIR = Path(__file__).resolve().parent
+
+if str(TEAM_DIR) not in sys.path:
+    sys.path.insert(0, str(TEAM_DIR))
+
+from visualizations import (
+    charts_acs,
+    charts_burden,
+    charts_heating,
+    charts_rates,
+    charts_reliability,
+    charts_solar_ev_grid,
+    charts_summary,
+    data_loader
+)
+
 
 # wide layout so side-by-side charts actually have room
 st.set_page_config(page_title="Cuba, NM Energy Dashboard", layout="wide")
