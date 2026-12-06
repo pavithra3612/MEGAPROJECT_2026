@@ -1,7 +1,7 @@
 import streamlit as st
 
-from analysis import charts
-from analysis.st_helpers import finding_legend, show_chart
+from Team_023.analysis import charts
+from Team_023.analysis.st_helpers import finding_legend, show_chart
 
 # 1. Enable wide layout and mobile viewport configuration
 st.set_page_config(page_title="Groundwater Levels", layout="wide")
