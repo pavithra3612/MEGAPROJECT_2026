@@ -80,20 +80,30 @@ render_html("""
     color: white;
     margin-bottom: 25px;
 }
+
 .hero-banner h1 {
     color: white !important;
     font-size: clamp(30px, 5vw, 52px);
     font-weight: 800;
     margin: 10px 0;
 }
+
+.hero-banner h2 {
+    color: white !important;
+    font-size: 30px;
+    font-weight: 600;
+}
+
 .hero-banner h3 {
     color: white !important;
     font-weight: 500;
 }
+
 .hero-banner p {
     color: #F1F1F1 !important;
     font-size: 17px;
 }
+
 .domain-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-left: 5px solid #BA0C2F;
@@ -102,10 +112,12 @@ render_html("""
     margin-bottom: 16px;
     min-height: 160px;
 }
+
 .domain-card h3 {
     font-size: 20px;
     margin-top: 0;
 }
+
 .faculty-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-top: 5px solid #BA0C2F;
@@ -115,16 +127,19 @@ render_html("""
     margin-bottom: 15px;
     min-height: 190px;
 }
+
 .faculty-card h3 {
     margin: 8px 0;
     font-size: 21px;
 }
+
 .role-label {
     color: #888888;
     font-size: 13px;
     letter-spacing: 1px;
     font-weight: 600;
 }
+
 .professor-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-top: 5px solid #BA0C2F;
@@ -133,6 +148,7 @@ render_html("""
     padding: 30px;
     margin-bottom: 20px;
 }
+
 .method-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-top: 4px solid #BA0C2F;
@@ -141,9 +157,11 @@ render_html("""
     min-height: 250px;
     margin-bottom: 15px;
 }
+
 .method-card h3 {
     font-size: 19px;
 }
+
 .project-footer {
     background: linear-gradient(135deg, #BA0C2F, #800020);
     color: white;
@@ -152,6 +170,7 @@ render_html("""
     border-radius: 12px;
     margin-top: 30px;
 }
+
 .project-footer h3,
 .project-footer p {
     color: white !important;
@@ -167,8 +186,8 @@ render_html("""
 render_html("""
 <div class="hero-banner">
 <h3>THE UNIVERSITY OF NEW MEXICO</h3>
-<h1>MEGAPROJECT 2026</h1>
-<h3>Cuba, New Mexico — Community Digital Twin</h3>
+<h1>Cuba, New Mexico</h1>
+<h2>Community Digital Twin</h2>
 <p>Integrated Research and Visualization Dashboard</p>
 <p>ENG 220 | Fall 2026</p>
 </div>
@@ -179,12 +198,12 @@ render_html("""
 # PROJECT INTRODUCTION
 # ==================================================
 
-st.header("Welcome to MEGAPROJECT 2026")
+st.header("About the Project")
 
 st.markdown("""
-MEGAPROJECT 2026 is an interdisciplinary research and
-visualization initiative developed as part of ENG 220
-at the University of New Mexico.
+The Community Digital Twin is an interdisciplinary
+research and visualization initiative developed as
+part of ENG 220 at the University of New Mexico.
 
 The project brings together student research, engineering
 analysis, data-driven insights and interactive visualizations
@@ -489,9 +508,10 @@ st.divider()
 st.header("Acknowledgments")
 
 st.markdown("""
-MEGAPROJECT 2026 recognizes the contributions of all
-ENG 220 student teams, the course instructor,
-teaching assistants and the University of New Mexico.
+The Community Digital Twin project recognizes the
+contributions of all ENG 220 student teams, the
+course instructor, teaching assistants and the
+University of New Mexico.
 
 This dashboard reflects the collaborative efforts of
 students exploring community challenges through
@@ -540,8 +560,8 @@ with col2:
 render_html("""
 <div class="project-footer">
 <h3>THE UNIVERSITY OF NEW MEXICO</h3>
+<p>Cuba, New Mexico — Community Digital Twin</p>
 <p>ENG 220 | Fall 2026</p>
-<p>MEGAPROJECT 2026</p>
 <p>Engineering • Research • Sustainability • Community</p>
 </div>
 """)
