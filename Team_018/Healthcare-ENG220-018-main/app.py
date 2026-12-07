@@ -90,7 +90,10 @@ insurance_df = pd.DataFrame({
 })
 
 fig = px.pie(
-  insurance_df,
-  values="Population",
-  names="Category",
-  title="Insurance Coverage Distribution",
+    insurance_df,
+    values="Population",
+    names="Category",
+    title="Insurance Coverage Distribution"
+)
+
+st.plotly_chart(fig, use_container_width=True)
