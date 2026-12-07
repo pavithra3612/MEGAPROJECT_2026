@@ -1,7 +1,22 @@
 import streamlit as st
 from pathlib import Path
+from html import escape
 import re
 import toml
+
+
+# ==================================================
+# HTML RENDERING FUNCTION
+# ==================================================
+
+def render_html(content):
+    cleaned = "\n".join(
+        line.strip()
+        for line in content.splitlines()
+        if line.strip()
+    )
+    st.markdown(cleaned, unsafe_allow_html=True)
+
 
 # ==================================================
 # PROJECT CONFIGURATION
@@ -14,7 +29,6 @@ GITHUB_URL = (
     "https://github.com/pavithra3612/MEGAPROJECT_2026"
 )
 
-# Automatically identify uploaded teams
 uploaded_teams = sorted([
     folder.name
     for folder in ROOT.iterdir()
@@ -22,7 +36,6 @@ uploaded_teams = sorted([
     and re.fullmatch(r"Team_\d{3}", folder.name)
 ])
 
-# Read centralized navigation
 nav_file = ROOT / ".streamlit" / "pages_sections.toml"
 
 registered_teams = set()
@@ -30,6 +43,7 @@ team_directory = []
 current_section = "General"
 
 if nav_file.exists():
+
     config = toml.load(nav_file)
 
     for item in config.get("pages", []):
@@ -39,7 +53,7 @@ if nav_file.exists():
             continue
 
         path = item.get("path", "")
-        match = re.match(r"(Team_\d{3})/", path)
+        match = re.match(r"^(Team_\d{3})/", path)
 
         if match and (ROOT / path).is_file():
 
@@ -51,55 +65,47 @@ if nav_file.exists():
                 "section": current_section
             })
 
+
 # ==================================================
-# CUSTOM DESIGN
+# CUSTOM CSS
 # ==================================================
 
-st.markdown("""
+render_html("""
 <style>
-
 .hero-banner {
-    background: linear-gradient(
-        135deg, #BA0C2F, #800020
-    );
+    background: linear-gradient(135deg, #BA0C2F, #800020);
     padding: 45px 25px;
     border-radius: 15px;
     text-align: center;
     color: white;
     margin-bottom: 25px;
 }
-
 .hero-banner h1 {
     color: white !important;
     font-size: clamp(30px, 5vw, 52px);
     font-weight: 800;
     margin: 10px 0;
 }
-
 .hero-banner h3 {
     color: white !important;
     font-weight: 500;
 }
-
 .hero-banner p {
-    color: #F1F1F1;
+    color: #F1F1F1 !important;
     font-size: 17px;
 }
-
 .domain-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-left: 5px solid #BA0C2F;
     border-radius: 10px;
     padding: 22px;
     margin-bottom: 16px;
-    min-height: 145px;
+    min-height: 160px;
 }
-
 .domain-card h3 {
     font-size: 20px;
     margin-top: 0;
 }
-
 .faculty-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-top: 5px solid #BA0C2F;
@@ -107,20 +113,18 @@ st.markdown("""
     padding: 25px 12px;
     text-align: center;
     margin-bottom: 15px;
-    min-height: 150px;
+    min-height: 190px;
 }
-
 .faculty-card h3 {
     margin: 8px 0;
+    font-size: 21px;
 }
-
 .role-label {
     color: #888888;
     font-size: 13px;
     letter-spacing: 1px;
     font-weight: 600;
 }
-
 .professor-card {
     border: 1px solid rgba(128,128,128,0.30);
     border-top: 5px solid #BA0C2F;
@@ -129,42 +133,47 @@ st.markdown("""
     padding: 30px;
     margin-bottom: 20px;
 }
-
+.method-card {
+    border: 1px solid rgba(128,128,128,0.30);
+    border-top: 4px solid #BA0C2F;
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 250px;
+    margin-bottom: 15px;
+}
+.method-card h3 {
+    font-size: 19px;
+}
 .project-footer {
-    background-color: #BA0C2F;
+    background: linear-gradient(135deg, #BA0C2F, #800020);
     color: white;
     text-align: center;
-    padding: 25px;
-    border-radius: 10px;
+    padding: 30px;
+    border-radius: 12px;
     margin-top: 30px;
 }
-
+.project-footer h3,
+.project-footer p {
+    color: white !important;
+}
 </style>
-""", unsafe_allow_html=True)
+""")
+
 
 # ==================================================
 # UNIVERSITY BANNER
 # ==================================================
 
-st.markdown("""
+render_html("""
 <div class="hero-banner">
-
-    <h3>THE UNIVERSITY OF NEW MEXICO</h3>
-
-    <h1>MEGAPROJECT 2026</h1>
-
-    <h3>Cuba, New Mexico — Community Digital Twin</h3>
-
-    <p>
-        Integrated Research and Visualization Dashboard
-    </p>
-
-    <p>
-        ENG 220 | Fall 2026
-    </p>
-
+<h3>THE UNIVERSITY OF NEW MEXICO</h3>
+<h1>MEGAPROJECT 2026</h1>
+<h3>Cuba, New Mexico — Community Digital Twin</h3>
+<p>Integrated Research and Visualization Dashboard</p>
+<p>ENG 220 | Fall 2026</p>
 </div>
-""", unsafe_allow_html=True)
+""")
+
 
 # ==================================================
 # PROJECT INTRODUCTION
@@ -173,22 +182,22 @@ st.markdown("""
 st.header("Welcome to MEGAPROJECT 2026")
 
 st.markdown("""
-MEGAPROJECT 2026 is an interdisciplinary research
-and visualization initiative developed as part of
-ENG 220 at the University of New Mexico.
+MEGAPROJECT 2026 is an interdisciplinary research and
+visualization initiative developed as part of ENG 220
+at the University of New Mexico.
 
-The project brings together student research,
-engineering analysis, data-driven insights and
-interactive visualizations to explore the
-infrastructure, environmental resources and
-socioeconomic conditions of Cuba, New Mexico,
-and surrounding communities.
+The project brings together student research, engineering
+analysis, data-driven insights and interactive visualizations
+to explore the infrastructure, environmental resources and
+socioeconomic conditions of Cuba, New Mexico, and surrounding
+communities.
 
 Through collaborative research and systems thinking,
-the dashboard aims to provide a comprehensive
-understanding of interconnected community challenges
-and opportunities for sustainable development.
+the dashboard aims to provide a comprehensive understanding
+of interconnected community challenges and opportunities
+for sustainable development.
 """)
+
 
 # ==================================================
 # PROJECT STATISTICS
@@ -197,17 +206,8 @@ and opportunities for sustainable development.
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric("Student Teams", TOTAL_TEAMS)
-
-col2.metric(
-    "Uploaded Teams",
-    len(uploaded_teams)
-)
-
-col3.metric(
-    "Registered Teams",
-    len(registered_teams)
-)
-
+col2.metric("Uploaded Teams", len(uploaded_teams))
+col3.metric("Registered Teams", len(registered_teams))
 col4.metric("Research Domains", 7)
 
 st.progress(
@@ -216,11 +216,11 @@ st.progress(
 
 st.caption(
     f"{len(registered_teams)} of {TOTAL_TEAMS} "
-    "student teams registered in the dashboard. "
-    "Registration does not imply completed research validation."
+    "student teams registered in the dashboard."
 )
 
 st.divider()
+
 
 # ==================================================
 # RESEARCH DOMAINS
@@ -237,18 +237,18 @@ a multidisciplinary engineering perspective.
 domains = [
     (
         "🏛️ Governance and Public Safety",
-        "Governance, corruption, institutional "
-        "accountability and community public safety."
+        "Governance, corruption, institutional accountability "
+        "and community public safety."
     ),
     (
         "⚡ Energy and Electricity",
-        "Energy systems, electricity reliability, "
-        "renewable energy, solar power and microgrids."
+        "Energy systems, electricity reliability, renewable "
+        "energy, solar power and microgrids."
     ),
     (
         "💧 Water Resources",
-        "Drinking water, groundwater, aquifers, "
-        "water quality and sustainable water management."
+        "Drinking water, groundwater, aquifers, water quality "
+        "and sustainable water management."
     ),
     (
         "🏥 Health, Housing and Food",
@@ -257,8 +257,8 @@ domains = [
     ),
     (
         "📡 Telecommunications",
-        "Broadband availability, connectivity, "
-        "digital accessibility and communication infrastructure."
+        "Broadband availability, connectivity, digital "
+        "accessibility and communication infrastructure."
     ),
     (
         "🎓 Education",
@@ -282,56 +282,50 @@ for i in range(0, len(domains), 2):
 
         with columns[j]:
 
-            st.markdown(f"""
+            render_html(f"""
             <div class="domain-card">
-                <h3>{title}</h3>
-                <p>{description}</p>
+            <h3>{escape(title)}</h3>
+            <p>{escape(description)}</p>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
 st.divider()
+
 
 # ==================================================
 # FACULTY AND TEACHING ASSISTANTS
 # ==================================================
 
-st.markdown("""
+render_html("""
 <h2 style="text-align:center;">
-    Faculty & Teaching Assistants
+Faculty &amp; Teaching Assistants
 </h2>
-
 <p style="text-align:center;">
-    Academic guidance, mentorship and project coordination
+Academic guidance, mentorship and project coordination
 </p>
-""", unsafe_allow_html=True)
+""")
+
+st.write("")
 
 left, center, right = st.columns([1, 2, 1])
 
 with center:
 
-    st.markdown("""
+    render_html("""
     <div class="professor-card">
-
-        <div style="font-size:40px;">🎓</div>
-
-        <div class="role-label">
-            COURSE INSTRUCTOR
-        </div>
-
-        <h2>Dr. Ramiro Jordan</h2>
-
-        <p>Professor</p>
-
-        <p>University of New Mexico</p>
-
+    <div style="font-size:45px;">🎓</div>
+    <div class="role-label">COURSE INSTRUCTOR</div>
+    <h2>Dr. Ramiro Jordan</h2>
+    <p>Professor</p>
+    <p>University of New Mexico</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
-st.markdown("""
+render_html("""
 <h3 style="text-align:center;">
-    Teaching Assistants
+Teaching Assistants
 </h3>
-""", unsafe_allow_html=True)
+""")
 
 teaching_assistants = [
     "Pavithra Ravipati",
@@ -347,23 +341,17 @@ for column, name in zip(
 
     with column:
 
-        st.markdown(f"""
+        render_html(f"""
         <div class="faculty-card">
-
-            <div style="font-size:30px;">👤</div>
-
-            <h3>{name}</h3>
-
-            <div class="role-label">
-                TEACHING ASSISTANT
-            </div>
-
-            <p>ENG 220 | Fall 2026</p>
-
+        <div style="font-size:35px;">👤</div>
+        <h3>{escape(name)}</h3>
+        <div class="role-label">TEACHING ASSISTANT</div>
+        <p>ENG 220 | Fall 2026</p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 st.divider()
+
 
 # ==================================================
 # PROJECT OBJECTIVES
@@ -372,26 +360,27 @@ st.divider()
 st.header("Project Objectives")
 
 st.markdown("""
-- Understand the interconnected challenges facing
-  Cuba, New Mexico, and surrounding communities.
+- Understand the interconnected challenges facing Cuba,
+  New Mexico, and surrounding communities.
 
 - Apply engineering principles and systems thinking
   to real-world community problems.
 
-- Collect, analyze and visualize relevant
-  environmental and socioeconomic data.
+- Collect, analyze and visualize relevant environmental
+  and socioeconomic data.
 
-- Promote sustainable development, accessibility
-  and community resilience.
+- Promote sustainable development, accessibility and
+  community resilience.
 
-- Integrate multidisciplinary student research
-  into a unified digital platform.
+- Integrate multidisciplinary student research into
+  a unified digital platform.
 
 - Support evidence-based decision-making through
   accessible data visualizations.
 """)
 
 st.divider()
+
 
 # ==================================================
 # STUDENT TEAM DIRECTORY
@@ -412,25 +401,34 @@ for item in team_directory:
         item["section"], []
     ).append(item)
 
-for section, items in sections.items():
+if sections:
 
-    with st.expander(
-        f"{section} — {len(items)} project pages"
-    ):
+    for section, items in sections.items():
 
-        for item in items:
+        with st.expander(
+            f"{section} — {len(items)} project pages"
+        ):
 
-            st.markdown(
-                f"- **{item['name']}**"
-            )
+            for item in items:
+
+                st.markdown(
+                    f"- **{item['name']}**"
+                )
+
+else:
+
+    st.caption(
+        "Explore the registered student projects "
+        "using the sidebar navigation."
+    )
 
 st.info(
-    "Use the navigation menu on the left to open "
-    "individual student projects and interactive "
-    "visualizations."
+    "Use the navigation menu on the left to explore "
+    "individual student projects and interactive visualizations."
 )
 
 st.divider()
+
 
 # ==================================================
 # RESEARCH METHODOLOGY
@@ -442,8 +440,8 @@ methodology = [
     (
         "01",
         "Data Collection",
-        "Gather information from relevant public "
-        "datasets, government agencies and research sources."
+        "Gather information from relevant public datasets, "
+        "government agencies and research sources."
     ),
     (
         "02",
@@ -460,8 +458,8 @@ methodology = [
     (
         "04",
         "System Integration",
-        "Combine individual student applications "
-        "into a centralized research dashboard."
+        "Combine individual student applications into "
+        "a centralized research dashboard."
     )
 ]
 
@@ -473,21 +471,16 @@ for column, (number, title, description) in zip(
 
     with column:
 
-        st.markdown(f"""
-        <div class="domain-card">
-
-            <h2 style="color:#BA0C2F;">
-                {number}
-            </h2>
-
-            <h3>{title}</h3>
-
-            <p>{description}</p>
-
+        render_html(f"""
+        <div class="method-card">
+        <h2 style="color:#BA0C2F;">{number}</h2>
+        <h3>{escape(title)}</h3>
+        <p>{escape(description)}</p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 st.divider()
+
 
 # ==================================================
 # ACKNOWLEDGMENTS
@@ -496,21 +489,24 @@ st.divider()
 st.header("Acknowledgments")
 
 st.markdown("""
-MEGAPROJECT 2026 recognizes the contributions
-of all ENG 220 student teams, the course instructor,
+MEGAPROJECT 2026 recognizes the contributions of all
+ENG 220 student teams, the course instructor,
 teaching assistants and the University of New Mexico.
 
-This dashboard reflects the collaborative efforts
-of students exploring community challenges through
+This dashboard reflects the collaborative efforts of
+students exploring community challenges through
 engineering, research, sustainability and technology.
 """)
 
 st.caption(
     "Individual student applications may contain "
     "preliminary findings, research assumptions and "
-    "hypothetical models. Refer to each team's "
-    "methodology and original data sources."
+    "hypothetical models. Refer to each team's methodology "
+    "and original data sources."
 )
+
+st.divider()
+
 
 # ==================================================
 # PROJECT RESOURCES
@@ -536,28 +532,16 @@ with col2:
         use_container_width=True
     )
 
+
 # ==================================================
 # FOOTER
 # ==================================================
 
-st.markdown("""
+render_html("""
 <div class="project-footer">
-
-    <h3 style="color:white;">
-        THE UNIVERSITY OF NEW MEXICO
-    </h3>
-
-    <p>
-        ENG 220 | Fall 2026
-    </p>
-
-    <p>
-        MEGAPROJECT 2026
-    </p>
-
-    <p>
-        Engineering • Research • Sustainability • Community
-    </p>
-
+<h3>THE UNIVERSITY OF NEW MEXICO</h3>
+<p>ENG 220 | Fall 2026</p>
+<p>MEGAPROJECT 2026</p>
+<p>Engineering • Research • Sustainability • Community</p>
 </div>
-""", unsafe_allow_html=True)
+""")
