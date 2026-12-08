@@ -1,35 +1,3 @@
-import streamlit as st
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-
-
-# Original MATLAB colors
-CREAM = "#F7F2ED"
-RED = "#C7402B"
-NAVY = "#243B54"
-GREEN = "#2E6B4F"
-GOLD = "#D4A117"
-DARK = "#1A2433"
-
-COLORS = [RED, NAVY, GREEN]
-
-# Dashboard title
-st.title("Cuba, NM Public Safety Dashboard")
-st.caption("Crime Analysis, Population Profile, Police Staffing and Recommended Solutions")
-
-crime_tab, demographics_tab, staffing_tab, results_tab = st.tabs([
-    "Crime Analysis", "Demographics", "Police Staffing", "Results & Solutions"
-])
-
-# Apply consistent formatting to all graphs
-def format_graph(fig, title, height=450):
-
-    fig.update_layout(
-        title=dict(
-            text=title,
-            x=0.5,
-            font=dict(size=21, color=NAVY)
-        ),
         paper_bgcolor=CREAM,
         plot_bgcolor=CREAM,
         font=dict(color=DARK, size=13),
@@ -94,3 +62,5 @@ with crime_tab:
 
     fig.update_xaxes(
         categoryorder="array",
+        categoryarray=categories
+    )
