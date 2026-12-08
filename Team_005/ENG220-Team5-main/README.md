@@ -1,7 +1,6 @@
 # Cuba, New Mexico | Water Infrastructure and Funding
-ENG 220 — Team 15, University of New Mexico
+ENG 220 — Team 5, University of New Mexico
 
-**[Open our Streamlit dashboard](https://eng220-team15-2026.streamlit.app/)**
 
 ## About our project
 Cuba is a small village in New Mexico with important water and wastewater projects that need funding, engineering work and long-term support. Our goal is to understand why these projects are difficult to finish and how the Village could get the resources it needs. We propose bringing together engineers, water operators, community leaders, funding agencies and policymakers to support the Village. We also compare Cuba with other communities so the same approach can be useful elsewhere.
