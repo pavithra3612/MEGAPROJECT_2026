@@ -21,6 +21,10 @@ path = "Team_011/ENG220-Group11-main/app.py"
 name = "Team 11 - Governance Analysis"
 
 [[pages]]
+path = "Team_020/cuba-nm-public-safety-main/streamlit_app.py"
+name = "Team 20 - Public Safety Analysis"
+
+[[pages]]
 name = "Energy and Electricity"
 icon = "⚡"
 is_section = true
@@ -49,6 +53,10 @@ is_section = true
 [[pages]]
 path = "Team_006/Cuba_Brackish_Water_Project-main/streamlit_app.py"
 name = "Team 06 - Brackish Water"
+
+[[pages]]
+path = "Team_005/ENG220-Team5-main/streamlit_app.py"
+name = "Team 05 - Water Infrastructure and Funding"
 
 [[pages]]
 path = "Team_015/cuba-water-dashboard-main/app.py"
