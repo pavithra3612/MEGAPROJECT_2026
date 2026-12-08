@@ -55,7 +55,7 @@ path = "Team_006/Cuba_Brackish_Water_Project-main/streamlit_app.py"
 name = "Team 06 - Brackish Water"
 
 [[pages]]
-path = "Team_005/ENG220-Team5-main/streamlit_app.py"
+path = "Team_005/ENG220-Team5-main/Team05_streamlit_app.py"
 name = "Team 05 - Water Infrastructure and Funding"
 
 [[pages]]
