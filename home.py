@@ -517,7 +517,7 @@ render_html("""
 </div>
 """)
 
-qr_path = ROOT / "2026-dashboard-qr-code.webp"
+qr_path = ROOT / "2026-dashboard-qr-code.webp.png"
 
 if qr_path.is_file():
     import base64
